@@ -1,0 +1,173 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  background: #101f2a;
+  color: #fff3cd;
+  font-family: Georgia, serif;
+}
+main {
+  position: relative;
+  width: min(100vw, 177.78dvh);
+  container-type: inline-size;
+}
+#game { aspect-ratio: 16/9; overflow: hidden }
+canvas { display: block; width: 100%; height: 100%; touch-action: none }
+header, footer {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+header { top: 2.5%; justify-content: space-between; padding: 0 2% }
+.panel, nav, output {
+  background: #102c37f5;
+  border: 2px solid #e8bb62;
+  box-shadow: 0 3px 8px #170e0766, inset 0 0 0 3px #183e46;
+  border-radius: 1.2cqw;
+}
+.panel {
+  display: flex;
+  align-items: center;
+  gap: .65cqw;
+  padding: .5cqw 1.3cqw;
+  font-size: 1.6cqw;
+  height: 4.5cqw;
+  font-variant-numeric: tabular-nums;
+}
+h1.panel { position: absolute; left: 50%; transform: translateX(-50%); font-size: 2.3cqw; font-style: italic; padding: 0 2cqw; margin: 0 }
+strong, #sun { color: #ffcf52; font-size: 2cqw }
+#sun { font-size: 2.8cqw }
+footer { bottom: 1.4%; flex-direction: column; gap: .45cqw }
+output { padding: .4cqw 1.25cqw; font: 600 1.15cqw/1.3 system-ui; border-width: 1px }
+nav { display: flex; padding: .36cqw; gap: .35cqw; pointer-events: auto }
+button {
+  background: transparent;
+  color: inherit;
+  font: bold 1.25cqw Georgia, serif;
+  display: grid;
+  justify-items: center;
+  gap: .15cqw;
+  width: 9.8cqw;
+  padding: .25cqw;
+  border: 1px solid transparent;
+  border-radius: .85cqw;
+  cursor: pointer;
+}
+button:hover { background: #28525a }
+button[aria-pressed=true] { background: #ffda7c; color: #382006; border-color: #fff0b3 }
+i { display: block; width: 3.8cqw; aspect-ratio: 1; background: url('/sprites.png') 0 0 / 300% 200% }
+.flower { background-position: 50% 0 }
+.berry { background-position: 100% 0 }
+.water { background-position: 50% 100% }
+.basket { background-position: 100% 100% }
+header i { width: 3cqw }
+@media (max-aspect-ratio: 1/1) {
+  main { display: flex; flex-direction: column; gap: 3vw }
+  header, footer { position: relative; inset: auto }
+  header { order: -1 }
+  h1.panel { display: none }
+  .panel { height: 11vw; font-size: 4vw; gap: 2vw; padding: 2vw }
+  #sun, strong { font-size: 6vw }
+  #game { aspect-ratio: 1 }
+  canvas { width: 177.78%; margin-left: -37% }
+  button { width: 19vw; font-size: 2.7vw; padding: 2vw 0 }
+  i, header i { width: 9vw }
+  footer { gap: 3vw }
+  output { font-size: 3.3vw; padding: 2vw }
+}
+
+/* Holzrahmen und Werkzeugleiste */
+.panel, nav, aside button, dialog {
+  background: linear-gradient(115deg,#113e43f7,#0b2531fa) padding-box,
+    url('/wood.svg') 0 0 / 195px 41px border-box;
+  border: max(3px,.36cqw) solid transparent;
+  box-shadow: 0 3px 7px #24140188,inset 0 0 0 1px #ffd78b;
+}
+.panel { height: 5.4cqw; font-size: 1.4cqw }
+#clock { font: 1.1cqw system-ui; font-variant-numeric: tabular-nums }
+.coin { font-size: 2.4cqw; color: #ffce49; text-shadow: 1px 2px #965117 }
+aside { position: absolute; top: 14%; right: 2%; display: flex; gap: .45cqw }
+aside button { border-radius: .8cqw; padding: .7cqw; width: auto; min-width: 6cqw }
+nav button { width: 8.6cqw; font-size: 1.1cqw; position: relative }
+nav button small { position: absolute; right: .45cqw; top: .25cqw; border-radius: 2em; background: #102c37; color: white; padding: .1em .45em; font: bold 1cqw system-ui }
+nav button:nth-child(8) { border-left: 1px solid #dcb771 }
+i { background-repeat: no-repeat; width: 3.5cqw }
+.extra { background-image: url('/extras.png'); background-size: 300% 300% }
+dialog { width: min(94vw,660px); max-height: 92dvh; padding: 0 18px 16px; border-radius: 22px; color: #fff3cd; font: 15px/1.45 system-ui }
+dialog::backdrop { background: #03151ba8 }
+dialog button { display: inline-block; font: bold 15px Georgia; width: auto; background: #26565b; border: 1px solid #b69a63; padding: 10px 14px; border-radius: 10px }
+button:disabled { opacity: .55; cursor: default }
+.tabs { display: flex; position: sticky; top: 0; gap: 5px; background: #12363e; z-index: 1; padding: 12px 0 }
+#close { margin-left: auto }
+dialog h2 { font: bold 23px Georgia; color: #ffda7c; margin: 18px 0 10px }
+dialog i { width: 44px; flex-shrink: 0 }
+.row { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #ffffff24 }
+.row div { flex: 1 }
+.row small { display: block; color: #c6dbcd }
+.row button { flex-shrink: 0 }
+dialog label { display: block; padding: 10px 0 }
+dialog input { accent-color: #e7ae4c; width: 20px; height: 20px; vertical-align: middle }
+#message { display: block; position: sticky; bottom: 0; font: bold 15px system-ui; padding: 10px; text-align:center }
+#message:empty { display: none }
+@media (max-aspect-ratio: 1/1) {
+  main { gap: 1.6vw }
+  .panel { height: 12vw; font-size: 4vw }
+  #clock { font-size: 3vw }
+  .coin { font-size: 6vw }
+  aside { position: static; justify-content: center; gap: 1vw }
+  aside button { width: 32vw; font-size: 3.5vw; padding: 2.5vw }
+  footer { gap: 1vw }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; width: 99vw }
+  nav button { width: 19vw; font-size: 2.7vw; padding: .7vw 0 }
+  nav button small { font-size: 2.8vw }
+  nav i { width: 8vw }
+  output { font-size: 3vw; text-align: center; padding: 1.5vw }
+  dialog { padding-inline: 10px; font-size: 14px }
+  dialog button { padding: 10px 8px; font-size: 14px }
+  .row { gap: 6px }
+}
+
+nav small:empty { display: none }
+.tabs button[aria-pressed=true] { color: #382006 }
+dialog button:hover:not(:disabled), aside button:hover { color: #ffda7c; background-color: #35636a }
+aside button:hover { border-color: #ffda7c }
+@media (max-aspect-ratio: 1/1) {
+  nav button { min-height: 48px }
+  nav button small { right: 1.2vw }
+  aside button { min-height: 44px }
+}
+
+.controls {position:absolute;left:2%;top:14%;display:flex;gap:.45cqw}
+.controls button {background:#12363ef2;border:2px solid #d6a959;font:bold 2cqw/1 Georgia;width:3.3cqw;height:3.3cqw;place-items:center}
+aside {top:13.6%}
+aside button {min-width:5.2cqw}
+nav button {width:8cqw}
+.more b {font-size:2.6cqw;color:#ffda7c}
+#tip {position:fixed;pointer-events:none;z-index:5;max-width:min(360px,92vw);font:600 14px/1.5 system-ui;padding:8px 14px}
+.artwork {aspect-ratio:16/9;background-repeat:no-repeat;border-radius:10px}
+.locked {filter:grayscale(1) brightness(.6)}
+dialog li {margin:14px 0}
+dialog input[type=range] {width:42%}
+#access {width:60%;padding:10px;height:auto}
+dialog button+button {margin-left:4px}
+.tabs button {margin:0;padding:10px}
+@media (max-aspect-ratio:1/1) {
+  .controls {top:1.5vw;left:50%;transform:translateX(-50%);gap:.5vw}
+  .controls button {width:9vw;height:9vw;font-size:5vw}
+  .panel {font-size:3.3vw;gap:1vw}
+  #clock {font-size:2.8vw}
+  .panel:first-child {max-width:34vw}
+  aside {flex-wrap:wrap}
+  aside button {min-width:0;width:auto;font-size:3vw;padding:1.8vw}
+  nav button {width:18.9vw}
+  .more b {font-size:7vw}
+  .tabs {flex-wrap:wrap}
+  .tabs button {font-size:13px;padding:8px 5px}
+  dialog .row {flex-wrap:wrap}
+  dialog .row div {min-width:110px}
+}

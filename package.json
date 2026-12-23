@@ -1,0 +1,19 @@
+{
+  "name": "phaser-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "preview": "vite preview",
+    "test": "node --test",
+    "start": "node server/start.js",
+    "pages": "vite build --base=./ --mode pages --outDir docs"
+  },
+  "dependencies": {
+    "phaser": "4.3.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.5"
+  }
+}

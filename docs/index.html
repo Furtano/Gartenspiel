@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15343b">
+  <link rel="manifest" href="./garden.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>Garten in Arles</title>
+  <script type="module" crossorigin src="./assets/index-BZeZScRB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dg0YINJa.css">
+</head>
+<body>
+  <main>
+    <div id="game"></div>
+    <header>
+      <div class="panel"><span id="sun">☀</span><div><b id="season"></b><br><span id="clock"></span></div></div>
+      <h1 class="panel">Garten in Arles</h1>
+      <div class="panel"><i class="basket"></i><b id="score">0</b><span class="coin">●</span><b id="coins"></b></div>
+    </header>
+    <aside></aside>
+    <div class="controls"><button id="undo">↶</button><button id="out">−</button><button id="in">+</button></div>
+    <output id="tip" hidden></output>
+    <footer>
+      <output hidden id="save-warning">Speichern im Browser nicht möglich.</output>
+      <output id="hint">Der Garten wird geladen …</output>
+      <nav aria-label="Gartenwerkzeuge"></nav>
+    </footer>
+  </main>
+  <dialog>
+    <div class="tabs"></div>
+    <section></section>
+    <output id="message"></output>
+  </dialog>
+  <input hidden type="file" id="file" accept=".json,application/json">
+</body>
+</html>
